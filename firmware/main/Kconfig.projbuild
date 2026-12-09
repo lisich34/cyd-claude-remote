@@ -1,0 +1,53 @@
+menu "Vibe Remote"
+
+    choice VIBE_BOARD
+        prompt "Board variant"
+        default VIBE_BOARD_CYD_2USB
+        config VIBE_BOARD_CYD_2USB
+            bool "ESP32-2432S028 '2USB' (micro-USB + USB-C, ST7789)"
+        config VIBE_BOARD_CYD_ORIG
+            bool "ESP32-2432S028R original (micro-USB only, ILI9341)"
+    endchoice
+
+    config VIBE_LCD_ST7789
+        bool
+        default y if VIBE_BOARD_CYD_2USB
+        default n
+
+    config VIBE_LCD_SWAP_XY
+        bool "LCD: swap X/Y (landscape)"
+        default y
+    config VIBE_LCD_MIRROR_X
+        bool "LCD: mirror X"
+        default y if VIBE_BOARD_CYD_2USB
+        default n
+    config VIBE_LCD_MIRROR_Y
+        bool "LCD: mirror Y"
+        default n
+    config VIBE_LCD_BGR
+        bool "LCD: BGR colour order (swap if red and blue are exchanged)"
+        default n if VIBE_BOARD_CYD_2USB
+        default y
+    config VIBE_LCD_INVERT
+        bool "LCD: invert colours (needed on the 2USB / ST7789 board)"
+        default y if VIBE_BOARD_CYD_2USB
+        default n
+    config VIBE_LCD_PCLK_MHZ
+        int "LCD SPI clock (MHz)"
+        default 40
+
+    config VIBE_BRIDGE_PORT
+        int "Bridge port"
+        default 8765
+
+    config VIBE_DEFAULT_SSID
+        string "Default WiFi SSID (optional, for development; on-device setup otherwise)"
+        default ""
+    config VIBE_DEFAULT_PASS
+        string "Default WiFi password"
+        default ""
+
+    config VIBE_SPEAKER
+        bool "Beep on the speaker connector (GPIO26)"
+        default y
+endmenu

@@ -1,0 +1,6 @@
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig.old
+bridge/.venv/
+__pycache__/
+*.egg-info/

@@ -1,0 +1,8 @@
+dependencies:
+  idf: ">=5.4"
+  lvgl/lvgl: "~9.2"
+  espressif/esp_lvgl_port: "^2.4"
+  espressif/esp_lcd_ili9341: "^2.0"
+  espressif/esp_websocket_client: "^1.4"
+  espressif/mdns: "^1.4"
+  espressif/cjson: "^1.7"

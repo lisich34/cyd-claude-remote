@@ -1,0 +1,21 @@
+[project]
+name = "vibe-bridge"
+version = "0.1.0"
+description = "Bridge between a CYD (ESP32-2432S028) remote and Claude Code"
+requires-python = ">=3.10"
+dependencies = [
+  "claude-agent-sdk>=0.2.190",
+  "aiohttp>=3.10",
+  "zeroconf>=0.130",
+  "cryptography>=42",
+]
+
+[project.scripts]
+vibe-bridge = "vibe_bridge.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["vibe_bridge"]
