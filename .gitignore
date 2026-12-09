@@ -1,5 +1,6 @@
 firmware/build/
 firmware/managed_components/
+firmware/sdkconfig
 firmware/sdkconfig.old
 bridge/.venv/
 __pycache__/
